@@ -1,10 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
 
 public class Collectible : MonoBehaviour
 {
-
+    public event Action pickUpEvent;
     public AudioSource CoinCollect;
     public float rotationSpeed = 100f;
     public Vector3 rotationSide = Vector3.right;
@@ -31,16 +32,18 @@ public class Collectible : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         CoinCollect.Play();
-        other.gameObject.GetComponent<MovementController>().score += 1;
+        other.gameObject.GetComponent<NewMonoBehaviourScript>().score += 1;
+        pickUpEvent?.Invoke();
         //gameObject.SetActive(false);
         Opoznienie();
-        other.gameObject.GetComponent<MovementController>().scoreText.text = "Score:" + other.gameObject.GetComponent<MovementController>().score;
+        other.gameObject.GetComponent<NewMonoBehaviourScript>().scoreText.text = "Score:" + other.gameObject.GetComponent<NewMonoBehaviourScript>().score;
         //Debug.Log("Zdoby³eœ punk!" + " Twój wynik: " + other.gameObject.GetComponent<MovementController>().score);
-        if (other.gameObject.GetComponent<MovementController>().score == other.gameObject.GetComponent<MovementController>().all){
-            other.gameObject.GetComponent<MovementController>().wonText.text = "Gratulacje!";
+        /*  if (other.gameObject.GetComponent<MovementController>().score == other.gameObject.GetComponent<MovementController>().all){
+              other.gameObject.GetComponent<MovementController>().wonText.text = "Gratulacje!";
 
-            SceneManager.LoadScene("Level2");
-        }
+              SceneManager.LoadScene("Level2");
+          }
+          */
         
     }
 

@@ -6,7 +6,7 @@ public class buttons : MonoBehaviour
     public GameObject OptionsPanel;
     public void StartGame()
     {
-        SceneManager.LoadScene("Scena_Pierwsza");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     public void Option(bool isActive)
     {

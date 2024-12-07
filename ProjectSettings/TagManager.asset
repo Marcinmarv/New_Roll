@@ -6,6 +6,8 @@ TagManager:
   tags:
   - New tag
   - Coin
+  - trap
+  - enemy
   layers:
   - Default
   - TransparentFX

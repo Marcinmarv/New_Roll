@@ -1,32 +1,56 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
+using System;
+
 
 
 public class GameManager : MonoBehaviour
 {
     public GameObject[] collectibles;
-    //public int maxScore;
     public int maxScore;
     public Text scoreText;
     public Text WonText;
-    public GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-    private void UpdateScoreText(Collider other)
+    public int rest;
+    public GameObject player;
+    void Opoznienie()
     {
-        scoreText.text = "Score " + other.gameObject.GetComponent<NewMonoBehaviourScript>().score;
+        Invoke(nameof(nextlevel), 6.0f);
+        
     }
+    private void nextlevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+    private void UpdateScoreText()
+    {
+        rest = maxScore - player.GetComponent<NewMonoBehaviourScript>().score;
+        scoreText.text = "Left: " + rest;
+    }
+    
     void Start()
     {
+       
         collectibles = GameObject.FindGameObjectsWithTag("Coin");
+        player = GameObject.FindGameObjectWithTag("Player");
         maxScore = collectibles.Length;
+        foreach (var collectible in collectibles)
+        {
+            var collectibleScript = collectible.GetComponent<Collectible>();
+            collectibleScript.pickUpEvent += UpdateScoreText;
+        }
+        rest = maxScore - player.GetComponent<NewMonoBehaviourScript>().score;
+        scoreText.text = "Left: " + rest;
     }
-    void OnTriggerEnter(Collider other)
+    void Update()
     {
-        if (other.gameObject.GetComponent<NewMonoBehaviourScript>().score == maxScore) SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-    }
 
+        if (player.GetComponent<NewMonoBehaviourScript>().score == maxScore)
+        {
+            WonText.text = "Gratulacje! Poziom ukoñczony!";
+            Opoznienie();
+        }
+    }
 }
-    
-    
+
+

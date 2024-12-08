@@ -572,6 +572,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8738446629976168372, guid: 3662bd741d1961e48a5738b7d47ec7e9, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 652226733339619786, guid: 3662bd741d1961e48a5738b7d47ec7e9, type: 3}

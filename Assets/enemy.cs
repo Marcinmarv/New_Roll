@@ -1,37 +1,68 @@
+using System;
 using UnityEngine;
 
-public class enemy : MonoBehaviour
+public class Enemy : MonoBehaviour
 {
-    public Transform player; // Referencja do gracza
-    public float speed = 2f; // Prêdkoœæ ruchu przeciwnika
-    public float gravity = 9.81f; // Si³a grawitacji
+    public Transform player;
+    public float speed = 2f;
+    public float gravity = 9.81f;
     private Vector3 moveDirection = Vector3.zero;
     private CharacterController controller;
+    private Vector3 startPosition;
+    private Quaternion startRotation;
+
+    public static event Action EnemyTouchedPlayer;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        if (controller == null)
+        startPosition = transform.position;
+        startRotation = transform.rotation;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
         {
-            Debug.LogError("Brak komponentu CharacterController!");
+            EnemyTouchedPlayer?.Invoke();
         }
+    }
+
+    void OnEnable()
+    {
+        EnemyTouchedPlayer += ReturnToStartPosition;
+    }
+
+    void OnDisable()
+    {
+        EnemyTouchedPlayer -= ReturnToStartPosition;
     }
 
     void Update()
     {
         if (player != null && controller != null)
         {
-            // Kierunek w stronê gracza
             Vector3 direction = (player.position - transform.position).normalized;
-
-            // Ruch w poziomie
             moveDirection = new Vector3(direction.x * speed, moveDirection.y, direction.z * speed);
-
-            // Dodanie grawitacji
             moveDirection.y -= gravity * Time.deltaTime;
-
-            // Poruszanie przeciwnikiem
             controller.Move(moveDirection * Time.deltaTime);
+        }
+    }
+
+    private void ReturnToStartPosition()
+    {
+        if (controller != null)
+        {
+            controller.enabled = false;
+        }
+
+        transform.position = startPosition;
+        transform.rotation = startRotation;
+        moveDirection = Vector3.zero;
+
+        if (controller != null)
+        {
+            controller.enabled = true;
         }
     }
 }

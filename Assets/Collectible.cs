@@ -25,7 +25,8 @@ public class Collectible : MonoBehaviour
     }
     void Update()
     {
-        transform.Rotate(rotationSide * rotationSpeed * Time.deltaTime);
+        
+        transform.Rotate(rotationSide * rotationSpeed * Time.deltaTime, Space.Self);
     }
     void OnTriggerEnter(Collider other)
     {

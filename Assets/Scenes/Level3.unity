@@ -9508,6 +9508,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 130419063}
     - target: {fileID: 6054920964862675923, guid: 55a39f53f558fdd4b9ca206e533b8691, type: 3}
+      propertyPath: wonText
+      value: 
+      objectReference: {fileID: 485402992}
+    - target: {fileID: 6054920964862675923, guid: 55a39f53f558fdd4b9ca206e533b8691, type: 3}
       propertyPath: m_Thrust
       value: 6
       objectReference: {fileID: 0}
@@ -9515,6 +9519,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6054920964862675923, guid: 55a39f53f558fdd4b9ca206e533b8691, type: 3}
+      propertyPath: scoreText
+      value: 
+      objectReference: {fileID: 812552706}
     - target: {fileID: 6054920964862675923, guid: 55a39f53f558fdd4b9ca206e533b8691, type: 3}
       propertyPath: startPoint
       value: 
@@ -9567,7 +9575,8 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8086079141102938832, guid: 55a39f53f558fdd4b9ca206e533b8691, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

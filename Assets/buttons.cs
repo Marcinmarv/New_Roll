@@ -9,7 +9,6 @@ public class Buttons : MonoBehaviour
 
     private void Start()
     {
-        // Jeœli dŸwiêk jest przypisany w inspektorze, nie musisz go pobieraæ tutaj.
         if (sound == null)
         {
             sound = GetComponent<AudioSource>();
@@ -23,12 +22,10 @@ public class Buttons : MonoBehaviour
 
     public void Option(bool isActive)
     {
-        if (sound != null) // SprawdŸ, czy AudioSource jest przypisany
+        if (sound != null) 
         {
-            sound.Play(); // Odtwórz dŸwiêk
+            sound.Play();
         }
-
-        // W³¹cz lub wy³¹cz panel opcji
         OptionsPanel.SetActive(isActive);
     }
 

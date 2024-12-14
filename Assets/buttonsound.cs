@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlaySoundOnClick : MonoBehaviour
 {
-    public AudioSource nicniema; // èrÛd≥o düwiÍku
+    public AudioSource nicniema; 
 
     public void PlaySound()
     {

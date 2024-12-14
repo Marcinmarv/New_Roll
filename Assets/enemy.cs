@@ -55,7 +55,6 @@ public class Enemy : MonoBehaviour
         {
             controller.enabled = false;
         }
-
         transform.position = startPosition;
         transform.rotation = startRotation;
         moveDirection = Vector3.zero;

@@ -9809,7 +9809,12 @@ PrefabInstance:
       propertyPath: startPoint
       value: 
       objectReference: {fileID: 1398918981}
-    m_RemovedComponents: []
+    - target: {fileID: 9138725431261492027, guid: 81b3d77b351e7da4d979af7b003d9e52, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 804977185663134102, guid: 81b3d77b351e7da4d979af7b003d9e52, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1765898928939001922, guid: 81b3d77b351e7da4d979af7b003d9e52, type: 3}
@@ -10424,7 +10429,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4424511285619025254, guid: 64ccadcfab107ab4693757c3dce01ec7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

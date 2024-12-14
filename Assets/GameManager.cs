@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     }
     private void UpdateScoreText()
     {
-        rest = maxScore - player.GetComponent<NewMonoBehaviourScript>().score;
+        rest = maxScore - player.GetComponent<MovementController>().score;
         scoreText.text = "Left: " + rest;
     }
     
@@ -39,13 +39,13 @@ public class GameManager : MonoBehaviour
             var collectibleScript = collectible.GetComponent<Collectible>();
             collectibleScript.pickUpEvent += UpdateScoreText;
         }
-        rest = maxScore - player.GetComponent<NewMonoBehaviourScript>().score;
+        rest = maxScore - player.GetComponent<MovementController>().score;
         scoreText.text = "Left: " + rest;
     }
     void Update()
     {
 
-        if (player.GetComponent<NewMonoBehaviourScript>().score == maxScore)
+        if (player.GetComponent<MovementController>().score == maxScore)
         {
             WonText.text = "Gratulacje! Poziom ukoñczony!";
             Opoznienie();

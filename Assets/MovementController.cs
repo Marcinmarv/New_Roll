@@ -19,7 +19,6 @@ public class MovementController : MonoBehaviour
     Vector3 direction;
     void Start()
     {
-        // Pobranie komponentu Rigidbody z GameObjectu, do którego ten skrypt jest dołączony
         m_Rigidbody = GetComponent<Rigidbody>();
     }
 
@@ -61,44 +60,14 @@ public class MovementController : MonoBehaviour
     {
         if (other.CompareTag("trap"))
         {
-            // Je�li gracz wejdzie w kontakt z pu�apk�, wr�ci do punktu startowego
             transform.position = startPoint.position;
         }
         if (other.CompareTag("enemy"))
         {
-            // Je�li gracz wejdzie w kontakt z pu�apk�, wr�ci do punktu startowego
             transform.position = startPoint.position;
         }
 
     }
 }
-/*if (Input.GetKey(KeyCode.W))
-{
-    m_Rigidbody.AddForce(Vector3.forward * m_Thrust * Time.deltaTime);
-}
-if (Input.GetKey(KeyCode.S))
-{
-    m_Rigidbody.AddForce(-Vector3.forward * m_Thrust * Time.deltaTime);
-}
-if (Input.GetKey(KeyCode.A))
-{
-    m_Rigidbody.AddForce(-Vector3.right * m_Thrust * Time.deltaTime);
-}
-if (Input.GetKey(KeyCode.D))
-{
-    m_Rigidbody.AddForce(Vector3.right * m_Thrust * Time.deltaTime);
-}
-if (Input.GetKey(KeyCode.Space))
-{
-    m_Rigidbody.AddForce(Vector3.up * jump * Time.deltaTime);
-}
-    }
-    private void OnTriggerEnter(Collider other)
-{
-    if (other.CompareTag("trap"))
-    {
-        // Je�li gracz wejdzie w kontakt z pu�apk�, wr�ci do punktu startowego
-        transform.position = startPoint.position;
-    }
-*/
+
 

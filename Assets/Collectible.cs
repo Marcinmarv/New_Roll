@@ -31,10 +31,8 @@ public class Collectible : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         AudioSource.PlayClipAtPoint(CoinCollect.clip, transform.position);
-        other.gameObject.GetComponent<NewMonoBehaviourScript>().score += 1;
+        other.gameObject.GetComponent<MovementController>().score += 1;
         pickUpEvent?.Invoke();
-        Opoznienie();
-       // other.gameObject.GetComponent<NewMonoBehaviourScript>().scoreText.text = "Zosta³o" + other.gameObject.GetComponent<NewMonoBehaviourScript>().score;
-       
+        Opoznienie();    
     }
 }
